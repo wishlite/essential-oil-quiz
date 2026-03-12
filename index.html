@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>複方精油小測驗</title>
+  <style>
+    :root {
+      --bg: #f6f1eb;
+      --card: #fffaf5;
+      --text: #5e4030;
+      --sub: #8a6a58;
+      --line: #e8d9cb;
+      --accent: #b97b56;
+      --accent-soft: #f2dfd1;
+      --shadow: 0 10px 30px rgba(94, 64, 48, 0.12);
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #f7f2ed 0%, #efe5dc 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+    .hero, .card {
+      background: rgba(255,250,245,0.92);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(185,123,86,0.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .hero {
+      padding: 32px 26px;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 5vw, 42px);
+      line-height: 1.2;
+    }
+    .intro {
+      max-width: 680px;
+      margin: 0 auto;
+      color: var(--sub);
+      font-size: 16px;
+    }
+    .card {
+      padding: 24px;
+    }
+    .progress {
+      height: 10px;
+      background: #efe3d7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #d8a483, #b97b56);
+      transition: width 0.3s ease;
+    }
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: var(--sub);
+      font-size: 14px;
+    }
+    .question-title {
+      font-size: clamp(22px, 3vw, 30px);
+      margin: 8px 0 16px;
+      line-height: 1.35;
+    }
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+    button.option {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--text);
+      text-align: left;
+      border-radius: 18px;
+      padding: 16px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    button.option:hover {
+      transform: translateY(-2px);
+      border-color: #d1a587;
+      box-shadow: 0 8px 20px rgba(185,123,86,0.12);
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .ghost, .primary {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .ghost {
+      background: #efe5dc;
+      color: var(--text);
+    }
+    .primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .hidden { display: none; }
+    .result-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .oil-name {
+      font-size: clamp(30px, 6vw, 52px);
+      margin: 8px 0 4px;
+      line-height: 1.1;
+    }
+    .oil-sub {
+      color: var(--sub);
+      margin: 0 0 16px;
+      font-size: 17px;
+    }
+    .result-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #fff;
+      padding: 18px;
+    }
+    .panel h3 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .tag {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #f4ece4;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .oil-list {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .oil-mini {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 18px;
+      padding: 14px 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .oil-mini strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+    .footer-note {
+      margin-top: 18px;
+      color: var(--sub);
+      font-size: 13px;
+      text-align: center;
+    }
+    @media (max-width: 760px) {
+      .result-grid { grid-template-columns: 1fr; }
+      .oil-list { grid-template-columns: 1fr 1fr; }
+      .card { padding: 18px; }
+      .hero { padding: 24px 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">活動暖場小測驗</div>
+      <h1>選一個最適合你當下狀態的精油</h1>
+      <p class="intro">
+        在挑選香氣之前，先用 5 題小測驗感受你現在最需要的是什麼。
+        是放鬆、助眠、淨化、元氣，還是溫柔地被照顧？
+      </p>
+    </section>
+    <section class="card" id="quizCard">
+      <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="meta">
+        <span id="stepLabel">第 1 題 / 共 5 題</span>
+        <span>請選擇最符合你直覺的一項</span>
+      </div>
+      <div id="quizView"></div>
+      <div class="nav">
+        <button class="ghost hidden" id="backBtn">上一題</button>
+        <button class="primary hidden" id="restartBtn">重新測驗</button>
+      </div>
+    </section>
+    <div class="footer-note">可作為活動現場的香氣選擇引導頁，掃碼即可開啟。</div>
+  </div>
+  <script>
+    const oils = {
+      orange: {
+        name: '甜橙',
+        subtitle: '給想補充元氣、放鬆情緒的你',
+        desc: '你適合帶著明亮感的香氣前進。甜橙像是一點溫暖陽光，能陪你放鬆情緒、促進循環，也讓整體狀態更有精神。',
+        benefits: ['放鬆情緒', '促進血液循環', '提升元氣'],
+        moment: '最近你可能需要一點輕盈、一點好心情，幫自己重新開機。',
+        pickLine: '如果你想要聞起來有精神、柔和又不厚重，甜橙會很適合。'
+      },
+      nature: {
+        name: '大自然',
+        subtitle: '給想深層放鬆、慢慢鬆開的人',
+        desc: '你現在需要的不是更多刺激，而是一種回到自然、讓身體與心一起鬆開的感覺。這款香氣很適合想沉澱、想喘口氣的時候。',
+        benefits: ['深層放鬆', '舒緩疲勞', '平衡身心'],
+        moment: '最近的你可能累了很久，需要一種更沉穩的陪伴。',
+        pickLine: '如果你想讓整個人安定下來，這一款會很有包覆感。'
+      },
+      rose: {
+        name: '玫瑰',
+        subtitle: '給需要被溫柔照顧、想平衡情緒的你',
+        desc: '你適合細緻又有存在感的香氣。玫瑰不只是浪漫，它更像是一種溫柔照顧自己的提醒，適合在需要支持與安定時選擇。',
+        benefits: ['滋養肌膚', '平衡情緒', '提升女性魅力'],
+        moment: '你現在也許不是要更快，而是要更柔軟、更好地接住自己。',
+        pickLine: '如果你喜歡溫柔、細膩、帶一點儀式感的香氣，可以選玫瑰。'
+      },
+      lavender: {
+        name: '薰衣草',
+        subtitle: '給需要安定、助眠與紓壓的你',
+        desc: '你需要的是慢下來。薰衣草適合最近腦袋轉太快、壓力比較高，或想在活動中先讓自己回到平靜頻率的人。',
+        benefits: ['助眠', '紓壓', '舒緩肌膚'],
+        moment: '你可能不是沒力，而是太久沒有真正放鬆。',
+        pickLine: '如果你偏好柔和、安穩、讓人想深呼吸的香氣，薰衣草很適合。'
+      },
+      tea: {
+        name: '茶樹',
+        subtitle: '給想淨化、清爽、重新整理狀態的你',
+        desc: '你現在需要的是清理感。茶樹的氣味更俐落、乾淨，適合想提振精神、喜歡清新感，或想要一點保護感的人。',
+        benefits: ['抗菌淨化', '舒緩肌膚', '提升免疫力'],
+        moment: '最近的你也許想把雜亂感清掉，讓自己更俐落地往前走。',
+        pickLine: '如果你喜歡乾淨、清爽、偏功能型的香氣，茶樹會是很好的選擇。'
+      }
+    };
+    const questions = [
+      {
+        q: '最近的你，最想先被滿足的是哪一種感受？',
+        options: [
+          { text: '想更有精神、重新充電', oil: 'orange' },
+          { text: '想好好休息、放鬆一下', oil: 'nature' },
+          { text: '想被溫柔照顧、安定情緒', oil: 'rose' },
+          { text: '想安靜下來、減少壓力', oil: 'lavender' },
+          { text: '想清爽一點、把狀態整理好', oil: 'tea' }
+        ]
+      },
+      {
+        q: '如果今天的香氣像一個場景，你最想走進哪裡？',
+        options: [
+          { text: '有陽光的果園，明亮又溫暖', oil: 'orange' },
+          { text: '森林草地裡，安靜又自然', oil: 'nature' },
+          { text: '花園深處，被柔軟包圍', oil: 'rose' },
+          { text: '夜晚窗邊，安穩地慢下來', oil: 'lavender' },
+          { text: '雨後空氣，乾淨清新', oil: 'tea' }
+        ]
+      },
+      {
+        q: '你喜歡別人感受到你是什麼樣的狀態？',
+        options: [
+          { text: '有活力、很好親近', oil: 'orange' },
+          { text: '沉穩、很會照顧自己', oil: 'nature' },
+          { text: '溫柔、有細膩魅力', oil: 'rose' },
+          { text: '平靜、讓人安心', oil: 'lavender' },
+          { text: '俐落、清爽、有界線', oil: 'tea' }
+        ]
+      },
+      {
+        q: '當你壓力大時，你最需要哪一種支持？',
+        options: [
+          { text: '一點鼓勵和正能量', oil: 'orange' },
+          { text: '真正放空，讓身心休息', oil: 'nature' },
+          { text: '被理解、被溫柔接住', oil: 'rose' },
+          { text: '安靜與睡眠品質', oil: 'lavender' },
+          { text: '清理雜訊，恢復專注', oil: 'tea' }
+        ]
+      },
+      {
+        q: '如果要把今天的你變成一句香氣關鍵字，會是？',
+        options: [
+          { text: '陽光元氣', oil: 'orange' },
+          { text: '深度鬆綁', oil: 'nature' },
+          { text: '溫柔滋養', oil: 'rose' },
+          { text: '安定舒眠', oil: 'lavender' },
+          { text: '清爽淨化', oil: 'tea' }
+        ]
+      }
+    ];
+    let current = 0;
+    let answers = [];
+    const quizView = document.getElementById('quizView');
+    const progressBar = document.getElementById('progressBar');
+    const stepLabel = document.getElementById('stepLabel');
+    const backBtn = document.getElementById('backBtn');
+    const restartBtn = document.getElementById('restartBtn');
+    function renderQuestion() {
+      const item = questions[current];
+      progressBar.style.width = (current / questions.length) * 100 + '%';
+      stepLabel.textContent = '第 ' + (current + 1) + ' 題 / 共 ' + questions.length + ' 題';
+      backBtn.classList.toggle('hidden', current === 0);
+      restartBtn.classList.add('hidden');
+      quizView.innerHTML =
+        '<div>' +
+          '<div class="question-title">' + item.q + '</div>' +
+          '<div class="options">' +
+            item.options.map(function(opt, idx) {
+              return '<button class="option" data-idx="' + idx + '">' + opt.text + '</button>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+      quizView.querySelectorAll('.option').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var opt = item.options[Number(btn.dataset.idx)];
+          answers[current] = opt.oil;
+          if (current < questions.length - 1) {
+            current += 1;
+            renderQuestion();
+          } else {
+            renderResult();
+          }
+        });
+      });
+    }
+    function getResultOil() {
+      var score = answers.reduce(function(acc, oil) {
+        acc[oil] = (acc[oil] || 0) + 1;
+        return acc;
+      }, {});
+      var winner = Object.keys(score)[0];
+      for (var key of Object.keys(score)) {
+        if (score[key] > score[winner]) winner = key;
+      }
+      return winner || 'orange';
+    }
+    function renderResult() {
+      var resultKey = getResultOil();
+      var result = oils[resultKey];
+      progressBar.style.width = '100%';
+      stepLabel.textContent = '測驗完成';
+      backBtn.classList.remove('hidden');
+      restartBtn.classList.remove('hidden');
+      quizView.innerHTML =
+        '<div class="result-head">' +
+          '<div>' +
+            '<span class="badge">你的香氣結果</span>' +
+            '<div class="oil-name">' + result.name + '</div>' +
+            '<p class="oil-sub">' + result.subtitle + '</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="result-grid">' +
+          '<div class="panel">' +
+            '<h3>為什麼是這款香氣？</h3>' +
+            '<p>' + result.desc + '</p>' +
+            '<p><strong>此刻的你：</strong>' + result.moment + '</p>' +
+            '<div class="tags">' +
+              result.benefits.map(function(tag) { return '<span class="tag">' + tag + '</span>'; }).join('') +
+            '</div>' +
+          '</div>' +
+          '<div class="panel">' +
+            '<h3>現場挑選建議</h3>' +
+            '<p>' + result.pickLine + '</p>' +
+            '<p>你也可以實際聞聞看，如果你對另一款更有感覺，那通常就是身體現在想靠近的味道。</p>' +
+          '</div>' +
+        '</div>' +
+        '<div class="panel" style="margin-top:18px;">' +
+          '<h3>五款精油快速對照</h3>' +
+          '<div class="oil-list">' +
+            Object.values(oils).map(function(o) {
+              return '<div class="oil-mini"><strong>' + o.name + '</strong><span>' + o.benefits[0] + '<br>' + o.benefits[1] + '<br>' + o.benefits[2] + '</span></div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+    backBtn.addEventListener('click', function() {
+      if (current > 0) {
+        current -= 1;
+        renderQuestion();
+      }
+    });
+    restartBtn.addEventListener('click', function() {
+      current = 0;
+      answers = [];
+      renderQuestion();
+    });
+    renderQuestion();
+  </script>
+</body>
+</html>
